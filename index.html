@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101418">
+  <meta name="description" content="KAMI // FINAL MISSION — an interactive cinematic shooter game surprise.">
+  <title>KAMI OPS // Final Mission</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="main.js?v=3" defer></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="scanline" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#home" data-view="home" aria-label="Kami Ops home">
+      <span class="mark">⌖</span><span>KAMI<span class="wordmark-muted">//</span>OPS</span>
+    </a>
+    <div class="header-right">
+      <span class="online"><span class="status-dot"></span> FIELD SYSTEM ONLINE</span>
+      <button class="sound-btn" id="soundToggle" type="button" aria-pressed="false" title="Toggle mission music and sound effects">♫ <span id="soundLabel">SOUND OFF</span></button>
+    </div>
+  </header>
+  <nav class="navigation" aria-label="Mission navigation">
+    <button class="nav-link active" data-view="home" type="button"><span>01</span> OPERATION</button>
+    <button class="nav-link" data-view="intel" type="button"><span>02</span> DOSSIER</button>
+    <button class="nav-link" data-view="briefing" type="button"><span>03</span> BRIEFING</button>
+    <button class="nav-link" data-view="range" type="button"><span>04</span> FINAL STAGE</button>
+    <button class="nav-link" data-view="victory" type="button"><span>05</span> EXTRACTION</button>
+  </nav>
+
+  <main id="app">
+    <section class="view visible" id="view-home" aria-labelledby="hero-title">
+      <div class="hero">
+        <div class="hero-image" role="img" aria-label="AI game portrait of Agent Kami with a sniper rifle"></div>
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <div class="eyebrow"><span class="red-line"></span> TOP SECRET // OPERATION 001</div>
+          <div class="hero-overline">THE LOBBY HAS BEEN WARNED.</div>
+          <h1 id="hero-title">AGENT<br><span>KAMI.</span></h1>
+          <div class="hero-slug">FINAL MISSION <span class="slash">/</span> LAST LEVEL</div>
+          <p>One player. One final operation. After last night's performance, command has confirmed a new threat to the entire lobby.</p>
+          <div class="hero-actions">
+            <button type="button" class="primary-btn" data-view="briefing">INITIATE OPERATION <span>↗</span></button>
+            <button type="button" class="ghost-btn" data-view="intel">VIEW AGENT FILE →</button>
+          </div>
+          <div class="hero-meta"><span>CALLSIGN: KAMI</span><span>CLASS: SNIPER</span><span>STATUS: ACTIVE</span></div>
+        </div>
+        <span class="image-credit">AI CHARACTER ART // GAME VISUAL</span>
+      </div>
+      <div class="below-hero">
+        <div class="micro-card"><span class="micro-icon">◎</span><div><small>MISSION TYPE</small><strong>STEALTH / PRECISION</strong></div></div>
+        <div class="micro-card"><span class="micro-icon">◈</span><div><small>CURRENT LEVEL</small><strong>FINAL STAGE</strong></div></div>
+        <div class="micro-card"><span class="micro-icon">✧</span><div><small>PLAYER RANK</small><strong>LOBBY LEGEND</strong></div></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-intel" aria-labelledby="intel-title">
+      <div class="section-heading"><div class="eyebrow">CLASSIFIED RECORD // 02</div><h2 id="intel-title">PERSONNEL <em>DOSSIER</em></h2><p>Agent profile and photographic evidence. The agency is still investigating how she became this good overnight.</p></div>
+      <div class="dossier-layout">
+        <div class="agent-card">
+          <div class="agent-card-photo"><img src="agent-kami.webp" alt="AI generated game character portrait of Kami" loading="lazy"><div class="agent-corner">A-001 / KAMI</div></div>
+          <div class="agent-card-info"><span>REGISTERED OPERATIVE</span><strong>AGENT KAMI</strong><small>ELITE RECON / PRECISION UNIT</small></div>
+        </div>
+        <div class="intel-panel"><div class="panel-head"><span>PERSONNEL DETAILS</span><span class="serial">CONFIDENTIAL</span></div>
+          <div class="stat-line"><span>Codename</span><b>KAMI</b></div>
+          <div class="stat-line"><span>Specialisation</span><b>SNIPER / STEALTH</b></div>
+          <div class="stat-line"><span>Accuracy</span><b>QUESTIONABLY HIGH</b></div>
+          <div class="stat-line"><span>Camouflage</span><b>EXPERT LEVEL</b></div>
+          <div class="stat-line"><span>Weakness</span><b>UNDER INVESTIGATION</b></div>
+          <div class="stat-line"><span>Threat to the lobby</span><b class="alert">SEVERE</b></div>
+          <div class="meter-label"><span>TACTICAL READINESS</span><span>98%</span></div><div class="meter"><div></div></div>
+          <div class="file-note">INTELLIGENCE REPORT: "She joined for fun. The other players weren't ready."</div>
+        </div>
+      </div>
+      <div class="evidence-heading"><span>PHOTOGRAPHIC EVIDENCE</span><small>2 FILES ATTACHED</small></div>
+      <div class="evidence-gallery">
+        <figure><img src="kami-photo-1.webp" alt="Original photo of Kami in a hat and dark coat" loading="lazy"><figcaption><span>FILE 01</span> UNDERCOVER IDENTITY</figcaption></figure>
+        <figure><img src="kami-photo-2.webp" alt="Original playful museum photo of Kami in a historical stand-in photo board" loading="lazy"><figcaption><span>FILE 02</span> ARCHIVED RECON PHOTO</figcaption></figure>
+      </div>
+      <div class="next-wrap"><button type="button" class="primary-btn" data-view="briefing">OPEN MISSION BRIEFING <span>↗</span></button></div>
+    </section>
+
+    <section class="view" id="view-briefing" aria-labelledby="briefing-title">
+      <div class="section-heading"><div class="eyebrow">ORDERS RECEIVED // 03</div><h2 id="briefing-title">MISSION <em>BRIEFING</em></h2><p>Classified objectives for the final level. This is a fictional game operation; no real-world mission required.</p></div>
+      <div class="briefing-grid">
+        <div class="briefing-main"><div class="panel-head"><span>OPERATION NIGHTFALL</span><span>MISSION 01/01</span></div>
+          <div class="briefing-location"><div class="locator"><span class="reticle">⌖</span><div class="locator-circle"></div><span class="grid-cross"></span></div><div class="locator-caption">TARGET AREA // GRID SECTOR 07<br><strong>THE FINAL LOBBY</strong></div></div>
+          <div class="mission-list">
+            <div class="mission-step"><span class="step-number">01</span><div><strong>INFILTRATE</strong><p>Enter the final zone without being spotted.</p></div><span class="step-mark">✓</span></div>
+            <div class="mission-step"><span class="step-number">02</span><div><strong>SCOUT</strong><p>Locate the five simulated signal targets.</p></div><span class="step-mark">✓</span></div>
+            <div class="mission-step"><span class="step-number">03</span><div><strong>PRECISION</strong><p>Hit every target before the countdown ends.</p></div><span class="step-mark">○</span></div>
+            <div class="mission-step"><span class="step-number">04</span><div><strong>EXTRACT</strong><p>Complete the mission and claim the MVP title.</p></div><span class="step-mark">○</span></div>
+          </div>
+        </div>
+        <aside class="briefing-aside"><div class="tag-red">FINAL LEVEL UNLOCKED</div><div class="big-digit">05<span>/05</span></div><p>SIMULATED SIGNAL TARGETS</p><div class="aside-rule"></div><div class="briefing-chip">MISSION TIME <b>00:30</b></div><div class="briefing-chip">DIFFICULTY <b>ELITE</b></div><div class="briefing-chip">OPERATOR <b>KAMI</b></div><button type="button" class="primary-btn full" data-view="range">DEPLOY TO FINAL STAGE <span>↗</span></button></aside>
+      </div>
+    </section>
+
+    <section class="view" id="view-range" aria-labelledby="range-title">
+      <div class="section-heading"><div class="eyebrow">LIVE SIMULATION // 04</div><h2 id="range-title">FINAL <em>STAGE</em></h2><p>Tap the glowing drone targets inside the arena. Clear all five before time runs out to unlock your extraction report.</p></div>
+      <div class="range-hud"><div><small>OPERATOR</small><b>KAMI</b></div><div><small>HITS</small><b><span id="hitCount">0</span> / 5</b></div><div><small>TIME LEFT</small><b id="timeLeft">30s</b></div><div><small>STATUS</small><b id="gameStatus">STANDBY</b></div></div>
+      <div class="range-arena" id="arena" aria-label="Interactive target range">
+        <div class="range-background"></div><div class="arena-horizon"></div>
+        <span class="arena-coordinate top-left">SECTOR 07 · GRID A</span><span class="arena-coordinate bottom-right">WIND 0.0 M/S · SIMULATION</span>
+        <div class="crosshair-center" aria-hidden="true">⌖</div>
+        <div class="arena-overlay" id="arenaOverlay"><div class="overlay-icon">◎</div><h3 id="overlayTitle">AWAITING DEPLOYMENT</h3><p id="overlayMessage">Five virtual drones. Thirty seconds. One last challenge.</p><button class="primary-btn" id="startGame" type="button">START FINAL STAGE <span>↗</span></button></div>
+        <div class="hit-flash" id="hitFlash" aria-hidden="true"></div>
+      </div>
+      <div class="range-hint">⌖ TAP THE SIGNAL MARKERS · FICTIONAL TARGET PRACTICE · NO VIOLENT IMAGERY</div>
+      <div class="game-bottom"><button class="ghost-btn" type="button" id="restartGame">↻ RESET SIMULATION</button><button type="button" class="primary-btn locked" id="goExtraction" disabled>EXTRACTION LOCKED <span>⌁</span></button></div>
+    </section>
+
+    <section class="view" id="view-victory" aria-labelledby="victory-title">
+      <div class="victory-screen"><div class="eyebrow">AFTER ACTION REPORT // 05</div><div class="victory-emblem">★</div><div class="victory-kicker" id="victoryKicker">OPERATION STATUS</div><h2 id="victory-title">MISSION <em>COMPLETE.</em></h2><p id="victoryMessage">Every target cleared. Extraction secured. Congratulations, Agent Kami.</p><div class="victory-rank">MOST DANGEROUS GIRL IN THE LOBBY <span>▣ MVP ▣</span></div><div class="victory-actions"><button type="button" class="primary-btn" id="replayMission">REPLAY MISSION <span>↗</span></button><button type="button" class="ghost-btn" data-view="intel">RETURN TO DOSSIER</button></div><small>JUST AN INSIDE JOKE. YOU WERE ACTUALLY WAY TOO GOOD AT ROBLOX.</small></div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>© KAMI OPS // PRIVATE GAME EXPERIENCE</span><span>BUILT FOR AGENT KAMI · FINAL LEVEL</span></footer>
+  <audio id="missionMusic" src="mission-ambient.mp3" loop preload="none"></audio>
+  <div id="toast" class="toast" aria-live="polite" role="status"></div>
+</body>
+</html>
